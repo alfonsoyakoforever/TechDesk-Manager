@@ -1,9 +1,9 @@
 
 import customtkinter as ctk
-
+from modules.inventario import mostrar_inventario, equipos
 # ==========================================
 # TECHDESK MANAGER
-# Version: 0.1.0
+# Version: 0.2.0
 # ==========================================
 
 ctk.set_appearance_mode("dark")
@@ -18,7 +18,7 @@ GRIS = "#94A3B8"
 
 # Ventana principal
 app = ctk.CTk()
-app.title("TechDesk Manager - v0.1.0")
+app.title("TechDesk Manager - v0.2.0")
 app.geometry("1200x750")
 app.minsize(1000, 650)
 app.configure(fg_color=FONDO)
@@ -91,7 +91,8 @@ def mostrar_pantalla(nombre):
     # Mostrar el panel principal
     if nombre == "Panel principal":
         mostrar_dashboard()
-
+    elif nombre == "Inventario":
+        mostrar_inventario(contenido)
     else:
         ctk.CTkLabel(
             contenido,
@@ -120,7 +121,7 @@ def mostrar_dashboard():
 
     # Datos iniciales
     estadisticas = [
-        ("Equipos", "0", "#60A5FA"),
+        ("Equipos", str(len(equipos)), "#60A5FA"),
         ("Usuarios", "0", "#34D399"),
         ("Incidencias", "0", "#FBBF24"),
         ("Mantenimientos", "0", "#A78BFA")
@@ -212,7 +213,7 @@ for opcion in opciones:
 # Versión de la aplicación
 ctk.CTkLabel(
     menu,
-    text="Versión 0.1.0",
+    text="Versión 0.2.0",
     text_color=GRIS
 ).pack(side="bottom", pady=20)
 
